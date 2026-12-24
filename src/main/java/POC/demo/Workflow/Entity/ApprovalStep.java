@@ -19,9 +19,6 @@ public class ApprovalStep {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name = "request_kind", nullable = false)
-    private String requestKind;
-
     @Column(name = "request_id", nullable = false)
     private Long requestId;
 

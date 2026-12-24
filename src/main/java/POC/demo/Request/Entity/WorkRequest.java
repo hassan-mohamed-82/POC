@@ -1,43 +1,37 @@
-package POC.demo.Excuse.Entity;
-
+package POC.demo.Request.Entity;
 
 import POC.demo.common.Enums.RequestStatus;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 
 import java.time.Instant;
-import java.time.LocalDate;
-import java.time.LocalTime;
+import java.util.Map;
 
 @Entity
-@Table(name = "excuse_request")
+@Table(name = "request")
 @Getter
 @Setter
 @NoArgsConstructor
-public class ExcuseRequest {
+public class WorkRequest {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name = "emp_id", nullable = false)
-    private Long empId;
-
     @Column(name = "request_type_id", nullable = false)
     private Long requestTypeId;
 
-    @Column(name = "excuse_date", nullable = false)
-    private LocalDate excuseDate;
+    @Column(name = "requester_id", nullable = false)
+    private Long requesterId;
 
-    @Column(name = "from_time", nullable = false)
-    private LocalTime fromTime;
-
-    @Column(name = "to_time", nullable = false)
-    private LocalTime toTime;
-
-    private String reason;
+    // القيم اللي اليوزر ملاها للحقول المعرّفة على النوع، مثلا {"from_date":"2026-12-20","reason":"Trip"}
+    @JdbcTypeCode(SqlTypes.JSON)
+    @Column(name = "field_values", columnDefinition = "jsonb", nullable = false)
+    private Map<String, Object> fieldValues;
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
